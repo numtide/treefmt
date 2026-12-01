@@ -52,7 +52,7 @@ func TestCustomReader(t *testing.T) {
 	as.NoError(reader.Close())
 }
 
-func TestCustomReaderSubpath(t *testing.T) {
+func TestCustomReaderFiltersCommandOutput(t *testing.T) {
 	as := require.New(t)
 
 	tempDir := test.TempExamples(t)

@@ -110,7 +110,7 @@ func Run(v *viper.Viper, statz *stats.Stats, cmd *cobra.Command, paths []string)
 	// parse the walk selector
 	walkSelector, err := newWalkSelector(cfg)
 	if err != nil {
-		return fmt.Errorf("invalid walk type: %w", err)
+		return fmt.Errorf("invalid walker: %w", err)
 	}
 
 	if walkSelector.IsBuiltin(walk.Stdin) && len(paths) != 1 {

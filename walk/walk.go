@@ -329,7 +329,7 @@ func newUncachedReader(
 			return nil, fmt.Errorf("unknown walk type: %v", selector.builtin)
 		}
 	default:
-		return nil, fmt.Errorf("unknown selector type: %v", selector.kind)
+		return nil, fmt.Errorf("unknown walker kind: %v", selector.kind)
 	}
 
 	if err != nil {
