@@ -759,15 +759,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#formatter-options" class="md-nav__link">
+  <a href="#walker-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Formatter Options
+        Walker Options
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Formatter Options">
+    <nav class="md-nav" aria-label="Walker Options">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -783,6 +783,45 @@
         
           <li class="md-nav__item">
   <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatter-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatter Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formatter Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         options
@@ -1532,15 +1571,15 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#formatter-options" class="md-nav__link">
+  <a href="#walker-options" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Formatter Options
+        Walker Options
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Formatter Options">
+    <nav class="md-nav" aria-label="Walker Options">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
@@ -1556,6 +1595,45 @@
         
           <li class="md-nav__item">
   <a href="#options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#formatter-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formatter Options
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Formatter Options">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#command_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        command
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#options_1" class="md-nav__link">
     <span class="md-ellipsis">
       
         options
@@ -1796,7 +1874,15 @@ and others still may support <strong>all three mechanisms</strong>.</p>
 <span class="normal"><a href="#__codelineno-0-64">64</a></span>
 <span class="normal"><a href="#__codelineno-0-65">65</a></span>
 <span class="normal"><a href="#__codelineno-0-66">66</a></span>
-<span class="normal"><a href="#__codelineno-0-67">67</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># The formatter multiplexer - https://github.com/numtide/treefmt</span>
+<span class="normal"><a href="#__codelineno-0-67">67</a></span>
+<span class="normal"><a href="#__codelineno-0-68">68</a></span>
+<span class="normal"><a href="#__codelineno-0-69">69</a></span>
+<span class="normal"><a href="#__codelineno-0-70">70</a></span>
+<span class="normal"><a href="#__codelineno-0-71">71</a></span>
+<span class="normal"><a href="#__codelineno-0-72">72</a></span>
+<span class="normal"><a href="#__codelineno-0-73">73</a></span>
+<span class="normal"><a href="#__codelineno-0-74">74</a></span>
+<span class="normal"><a href="#__codelineno-0-75">75</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="c1"># The formatter multiplexer - https://github.com/numtide/treefmt</span>
 <a id="__codelineno-0-2" name="__codelineno-0-2"></a>
 <a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="c1"># Do not exit with error if a configured formatter is missing</span>
 <a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="c1"># Env $TREEFMT_ALLOW_MISSING_FORMATTER</span>
@@ -1846,23 +1932,31 @@ and others still may support <strong>all three mechanisms</strong>.</p>
 <a id="__codelineno-0-48" name="__codelineno-0-48"></a><span class="c1"># verbose = 2</span>
 <a id="__codelineno-0-49" name="__codelineno-0-49"></a>
 <a id="__codelineno-0-50" name="__codelineno-0-50"></a><span class="c1"># The method used to traverse the files within the tree root</span>
-<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="c1"># Currently, we support &#39;auto&#39;, &#39;git&#39;, &#39;jujutsu&#39;, or &#39;filesystem&#39;</span>
-<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="c1"># Env $TREEFMT_WALK</span>
-<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="c1"># walk = &quot;filesystem&quot;</span>
-<a id="__codelineno-0-54" name="__codelineno-0-54"></a>
-<a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="p">[</span>formatter<span class="o">.</span>mylanguage<span class="p">]</span>
-<a id="__codelineno-0-56" name="__codelineno-0-56"></a><span class="c1"># Command to execute</span>
-<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="ss">command</span> <span class="o">=</span> <span class="s2">&quot;command-to-run&quot;</span>
-<a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="c1"># Command-line arguments for the command</span>
-<a id="__codelineno-0-59" name="__codelineno-0-59"></a><span class="ss">options</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="c1"># Glob pattern of files to include</span>
-<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="ss">includes</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;*.&lt;language-extension&gt;&quot;</span> <span class="p">]</span>
-<a id="__codelineno-0-62" name="__codelineno-0-62"></a><span class="c1"># Glob patterns of files to exclude</span>
-<a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="ss">excludes</span> <span class="o">=</span> <span class="p">[]</span>
-<a id="__codelineno-0-64" name="__codelineno-0-64"></a><span class="c1"># Controls the order of application when multiple formatters match the same file</span>
-<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="c1"># Lower the number, the higher the precedence</span>
-<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="c1"># Default is 0</span>
-<a id="__codelineno-0-67" name="__codelineno-0-67"></a><span class="ss">priority</span> <span class="o">=</span> <span class="mi">0</span>
+<a id="__codelineno-0-51" name="__codelineno-0-51"></a><span class="c1"># Built-in values are &#39;auto&#39;, &#39;git&#39;, &#39;jujutsu&#39;, and &#39;filesystem&#39;</span>
+<a id="__codelineno-0-52" name="__codelineno-0-52"></a><span class="c1"># You can also set this to the name of a configured custom walker</span>
+<a id="__codelineno-0-53" name="__codelineno-0-53"></a><span class="c1"># Env $TREEFMT_WALK</span>
+<a id="__codelineno-0-54" name="__codelineno-0-54"></a><span class="c1"># walk = &quot;filesystem&quot;</span>
+<a id="__codelineno-0-55" name="__codelineno-0-55"></a><span class="c1"># walk = &quot;mywalker&quot;</span>
+<a id="__codelineno-0-56" name="__codelineno-0-56"></a>
+<a id="__codelineno-0-57" name="__codelineno-0-57"></a><span class="c1"># Custom walkers are configured with [walker.&lt;name&gt;]</span>
+<a id="__codelineno-0-58" name="__codelineno-0-58"></a><span class="c1"># They receive requested file and directory paths as positional args</span>
+<a id="__codelineno-0-59" name="__codelineno-0-59"></a><span class="c1"># [walker.mywalker]</span>
+<a id="__codelineno-0-60" name="__codelineno-0-60"></a><span class="c1"># command = &quot;command-to-run&quot;</span>
+<a id="__codelineno-0-61" name="__codelineno-0-61"></a><span class="c1"># options = []</span>
+<a id="__codelineno-0-62" name="__codelineno-0-62"></a>
+<a id="__codelineno-0-63" name="__codelineno-0-63"></a><span class="p">[</span>formatter<span class="o">.</span>mylanguage<span class="p">]</span>
+<a id="__codelineno-0-64" name="__codelineno-0-64"></a><span class="c1"># Command to execute</span>
+<a id="__codelineno-0-65" name="__codelineno-0-65"></a><span class="ss">command</span> <span class="o">=</span> <span class="s2">&quot;command-to-run&quot;</span>
+<a id="__codelineno-0-66" name="__codelineno-0-66"></a><span class="c1"># Command-line arguments for the command</span>
+<a id="__codelineno-0-67" name="__codelineno-0-67"></a><span class="ss">options</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-68" name="__codelineno-0-68"></a><span class="c1"># Glob pattern of files to include</span>
+<a id="__codelineno-0-69" name="__codelineno-0-69"></a><span class="ss">includes</span> <span class="o">=</span> <span class="p">[</span> <span class="s2">&quot;*.&lt;language-extension&gt;&quot;</span> <span class="p">]</span>
+<a id="__codelineno-0-70" name="__codelineno-0-70"></a><span class="c1"># Glob patterns of files to exclude</span>
+<a id="__codelineno-0-71" name="__codelineno-0-71"></a><span class="ss">excludes</span> <span class="o">=</span> <span class="p">[]</span>
+<a id="__codelineno-0-72" name="__codelineno-0-72"></a><span class="c1"># Controls the order of application when multiple formatters match the same file</span>
+<a id="__codelineno-0-73" name="__codelineno-0-73"></a><span class="c1"># Lower the number, the higher the precedence</span>
+<a id="__codelineno-0-74" name="__codelineno-0-74"></a><span class="c1"># Default is 0</span>
+<a id="__codelineno-0-75" name="__codelineno-0-75"></a><span class="ss">priority</span> <span class="o">=</span> <span class="mi">0</span>
 </code></pre></div></td></tr></table></div>
 <h2 id="global-options">Global Options</h2>
 <h3 id="allow-missing-formatter"><code>allow-missing-formatter</code></h3>
@@ -2193,7 +2287,8 @@ for <code>git</code>. Jujutsu is checked first so that colocated jujutsu / git r
 </div>
 <h3 id="walk"><code>walk</code></h3>
 <p>The method used to traverse the files within the tree root.
-Currently, we support 'auto', 'git', 'jujutsu' or 'filesystem'</p>
+Built-in values are <code>auto</code>, <code>git</code>, <code>jujutsu</code>, and <code>filesystem</code>.
+You can also set this to the name of a configured <a href="#walker-options">custom walker</a>.</p>
 <p>Paths containing newlines are unsupported.</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="17:3"><input checked="checked" id="__tabbed_17_1" name="__tabbed_17" type="radio" /><input id="__tabbed_17_2" name="__tabbed_17" type="radio" /><input id="__tabbed_17_3" name="__tabbed_17" type="radio" /><div class="tabbed-labels"><label for="__tabbed_17_1">Flag</label><label for="__tabbed_17_2">Env</label><label for="__tabbed_17_3">Config</label></div>
 <div class="tabbed-content">
@@ -2208,6 +2303,16 @@ Currently, we support 'auto', 'git', 'jujutsu' or 'filesystem'</p>
 <div class="tabbed-block">
 <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-44-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-44-1" name="__codelineno-44-1"></a><span class="n">walk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;filesystem&quot;</span>
 </code></pre></div></td></tr></table></div>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span>
+<span class="normal"><a href="#__codelineno-45-2">2</a></span>
+<span class="normal"><a href="#__codelineno-45-3">3</a></span>
+<span class="normal"><a href="#__codelineno-45-4">4</a></span>
+<span class="normal"><a href="#__codelineno-45-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="n">walk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mywalker&quot;</span>
+<a id="__codelineno-45-2" name="__codelineno-45-2"></a>
+<a id="__codelineno-45-3" name="__codelineno-45-3"></a><span class="k">[walker.mywalker]</span>
+<a id="__codelineno-45-4" name="__codelineno-45-4"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;command-to-run&quot;</span>
+<a id="__codelineno-45-5" name="__codelineno-45-5"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+</code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
@@ -2216,45 +2321,74 @@ Currently, we support 'auto', 'git', 'jujutsu' or 'filesystem'</p>
 <div class="tabbed-set tabbed-alternate" data-tabs="18:2"><input checked="checked" id="__tabbed_18_1" name="__tabbed_18" type="radio" /><input id="__tabbed_18_2" name="__tabbed_18" type="radio" /><div class="tabbed-labels"><label for="__tabbed_18_1">Flag</label><label for="__tabbed_18_2">Env</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-45-1">1</a></span>
-<span class="normal"><a href="#__codelineno-45-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-45-1" name="__codelineno-45-1"></a><span class="go">treefmt -C /tmp/foo</span>
-<a id="__codelineno-45-2" name="__codelineno-45-2"></a><span class="go">treefmt --working-dir /tmp/foo</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span>
+<span class="normal"><a href="#__codelineno-46-2">2</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="go">treefmt -C /tmp/foo</span>
+<a id="__codelineno-46-2" name="__codelineno-46-2"></a><span class="go">treefmt --working-dir /tmp/foo</span>
 </code></pre></div></td></tr></table></div>
 </div>
 <div class="tabbed-block">
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-46-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-46-1" name="__codelineno-46-1"></a><span class="go">TREEFMT_WORKING_DIR=/tmp/foo treefmt</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1">1</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="go">TREEFMT_WORKING_DIR=/tmp/foo treefmt</span>
 </code></pre></div></td></tr></table></div>
 </div>
 </div>
 </div>
+<h2 id="walker-options">Walker Options</h2>
+<p>Custom walkers are configured using a <a href="https://toml.io/en/v1.0.0#table">table</a> entry in <code>treefmt.toml</code> of the form
+<code>[walker.&lt;name&gt;]</code>.
+To use a custom walker, set the global <a href="#walk"><code>walk</code></a> option to the same name:</p>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1">1</a></span>
+<span class="normal"><a href="#__codelineno-48-2">2</a></span>
+<span class="normal"><a href="#__codelineno-48-3">3</a></span>
+<span class="normal"><a href="#__codelineno-48-4">4</a></span>
+<span class="normal"><a href="#__codelineno-48-5">5</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="n">walk</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mywalker&quot;</span>
+<a id="__codelineno-48-2" name="__codelineno-48-2"></a>
+<a id="__codelineno-48-3" name="__codelineno-48-3"></a><span class="k">[walker.mywalker]</span>
+<a id="__codelineno-48-4" name="__codelineno-48-4"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;command-to-run&quot;</span>
+<a id="__codelineno-48-5" name="__codelineno-48-5"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+</code></pre></div></td></tr></table></div>
+<h3 id="command"><code>command</code></h3>
+<p>The command to invoke when walking the tree.
+<code>treefmt</code> runs the command from the tree root.</p>
+<p>When you pass file or directory paths to <code>treefmt</code>, <code>treefmt</code> passes those paths to the walker command as positional
+arguments relative to the tree root.
+A custom walker should use those arguments to reduce the paths it emits.
+This improves performance when you format a subtree in a large repository.</p>
+<p><code>treefmt</code> still filters the command output to the requested paths.</p>
+<p>The command must write path records to <code>stdout</code>.
+Records may be separated by newlines or NUL bytes.
+Each path must be relative to the tree root or an absolute path inside the tree root.
+Paths containing newlines are unsupported.</p>
+<h3 id="options"><code>options</code></h3>
+<p>An optional list of args to be passed to <code>command</code>.
+<code>treefmt</code> passes these args before any positional path filters.</p>
 <h2 id="formatter-options">Formatter Options</h2>
 <p>Formatters are configured using a <a href="https://toml.io/en/v1.0.0#table">table</a> entry in <code>treefmt.toml</code> of the form
 <code>[formatter.&lt;name&gt;]</code>:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-47-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-47-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-47-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-47-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-47-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-47-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-47-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-47-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-47-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-47-10">10</a></span>
-<span class="normal"><a href="#__codelineno-47-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-47-1" name="__codelineno-47-1"></a><span class="k">[formatter.alejandra]</span>
-<a id="__codelineno-47-2" name="__codelineno-47-2"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;alejandra&quot;</span>
-<a id="__codelineno-47-3" name="__codelineno-47-3"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
-<a id="__codelineno-47-4" name="__codelineno-47-4"></a><span class="n">excludes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;examples/nix/sources.nix&quot;</span><span class="p">]</span>
-<a id="__codelineno-47-5" name="__codelineno-47-5"></a><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
-<a id="__codelineno-47-6" name="__codelineno-47-6"></a>
-<a id="__codelineno-47-7" name="__codelineno-47-7"></a><span class="k">[formatter.deadnix]</span>
-<a id="__codelineno-47-8" name="__codelineno-47-8"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;deadnix&quot;</span>
-<a id="__codelineno-47-9" name="__codelineno-47-9"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;-e&quot;</span><span class="p">]</span>
-<a id="__codelineno-47-10" name="__codelineno-47-10"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
-<a id="__codelineno-47-11" name="__codelineno-47-11"></a><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-49-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-49-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-49-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-49-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-49-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-49-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-49-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-49-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-49-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-49-10">10</a></span>
+<span class="normal"><a href="#__codelineno-49-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-49-1" name="__codelineno-49-1"></a><span class="k">[formatter.alejandra]</span>
+<a id="__codelineno-49-2" name="__codelineno-49-2"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;alejandra&quot;</span>
+<a id="__codelineno-49-3" name="__codelineno-49-3"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
+<a id="__codelineno-49-4" name="__codelineno-49-4"></a><span class="n">excludes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;examples/nix/sources.nix&quot;</span><span class="p">]</span>
+<a id="__codelineno-49-5" name="__codelineno-49-5"></a><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
+<a id="__codelineno-49-6" name="__codelineno-49-6"></a>
+<a id="__codelineno-49-7" name="__codelineno-49-7"></a><span class="k">[formatter.deadnix]</span>
+<a id="__codelineno-49-8" name="__codelineno-49-8"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;deadnix&quot;</span>
+<a id="__codelineno-49-9" name="__codelineno-49-9"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;-e&quot;</span><span class="p">]</span>
+<a id="__codelineno-49-10" name="__codelineno-49-10"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
+<a id="__codelineno-49-11" name="__codelineno-49-11"></a><span class="n">priority</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span>
 </code></pre></div></td></tr></table></div>
-<h3 id="command"><code>command</code></h3>
+<h3 id="command_1"><code>command</code></h3>
 <p>The command to invoke when applying the formatter.</p>
-<h3 id="options"><code>options</code></h3>
+<h3 id="options_1"><code>options</code></h3>
 <p>An optional list of args to be passed to <code>command</code>.</p>
 <h3 id="stdin-options"><code>stdin-options</code></h3>
 <p>An optional list of args used to invoke the formatter in <a href="../../reference/stdin-spec/#2-stdin-mode">Stdin Mode</a> (where it
@@ -2265,35 +2399,35 @@ formatted.</p>
 formatted.</p>
 <p>See the <a href="../../reference/stdin-spec/">Stdin Spec</a> for more details.</p>
 <p>Examples:</p>
-<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-48-1"> 1</a></span>
-<span class="normal"><a href="#__codelineno-48-2"> 2</a></span>
-<span class="normal"><a href="#__codelineno-48-3"> 3</a></span>
-<span class="normal"><a href="#__codelineno-48-4"> 4</a></span>
-<span class="normal"><a href="#__codelineno-48-5"> 5</a></span>
-<span class="normal"><a href="#__codelineno-48-6"> 6</a></span>
-<span class="normal"><a href="#__codelineno-48-7"> 7</a></span>
-<span class="normal"><a href="#__codelineno-48-8"> 8</a></span>
-<span class="normal"><a href="#__codelineno-48-9"> 9</a></span>
-<span class="normal"><a href="#__codelineno-48-10">10</a></span>
-<span class="normal"><a href="#__codelineno-48-11">11</a></span>
-<span class="normal"><a href="#__codelineno-48-12">12</a></span>
-<span class="normal"><a href="#__codelineno-48-13">13</a></span>
-<span class="normal"><a href="#__codelineno-48-14">14</a></span>
-<span class="normal"><a href="#__codelineno-48-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-48-1" name="__codelineno-48-1"></a><span class="k">[formatter.nixfmt]</span>
-<a id="__codelineno-48-2" name="__codelineno-48-2"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;nixfmt&quot;</span>
-<a id="__codelineno-48-3" name="__codelineno-48-3"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-4" name="__codelineno-48-4"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;--stdin-filepath&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;$path&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-5" name="__codelineno-48-5"></a>
-<a id="__codelineno-48-6" name="__codelineno-48-6"></a><span class="k">[formatter.buildifier]</span>
-<a id="__codelineno-48-7" name="__codelineno-48-7"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;buildifier&quot;</span>
-<a id="__codelineno-48-8" name="__codelineno-48-8"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;BUILD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;*.bzl&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-9" name="__codelineno-48-9"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;-path&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;$path&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-10" name="__codelineno-48-10"></a>
-<a id="__codelineno-48-11" name="__codelineno-48-11"></a><span class="k">[formatter.ruff]</span>
-<a id="__codelineno-48-12" name="__codelineno-48-12"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ruff&quot;</span>
-<a id="__codelineno-48-13" name="__codelineno-48-13"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;BUILD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;*.bzl&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-14" name="__codelineno-48-14"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;format&quot;</span><span class="p">]</span>
-<a id="__codelineno-48-15" name="__codelineno-48-15"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;format&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;-&quot;</span><span class="p">]</span>
+<div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-50-1"> 1</a></span>
+<span class="normal"><a href="#__codelineno-50-2"> 2</a></span>
+<span class="normal"><a href="#__codelineno-50-3"> 3</a></span>
+<span class="normal"><a href="#__codelineno-50-4"> 4</a></span>
+<span class="normal"><a href="#__codelineno-50-5"> 5</a></span>
+<span class="normal"><a href="#__codelineno-50-6"> 6</a></span>
+<span class="normal"><a href="#__codelineno-50-7"> 7</a></span>
+<span class="normal"><a href="#__codelineno-50-8"> 8</a></span>
+<span class="normal"><a href="#__codelineno-50-9"> 9</a></span>
+<span class="normal"><a href="#__codelineno-50-10">10</a></span>
+<span class="normal"><a href="#__codelineno-50-11">11</a></span>
+<span class="normal"><a href="#__codelineno-50-12">12</a></span>
+<span class="normal"><a href="#__codelineno-50-13">13</a></span>
+<span class="normal"><a href="#__codelineno-50-14">14</a></span>
+<span class="normal"><a href="#__codelineno-50-15">15</a></span></pre></div></td><td class="code"><div><pre><span></span><code><a id="__codelineno-50-1" name="__codelineno-50-1"></a><span class="k">[formatter.nixfmt]</span>
+<a id="__codelineno-50-2" name="__codelineno-50-2"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;nixfmt&quot;</span>
+<a id="__codelineno-50-3" name="__codelineno-50-3"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;*.nix&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-4" name="__codelineno-50-4"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;--stdin-filepath&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;$path&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-5" name="__codelineno-50-5"></a>
+<a id="__codelineno-50-6" name="__codelineno-50-6"></a><span class="k">[formatter.buildifier]</span>
+<a id="__codelineno-50-7" name="__codelineno-50-7"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;buildifier&quot;</span>
+<a id="__codelineno-50-8" name="__codelineno-50-8"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;BUILD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;*.bzl&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-9" name="__codelineno-50-9"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;-path&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;$path&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-10" name="__codelineno-50-10"></a>
+<a id="__codelineno-50-11" name="__codelineno-50-11"></a><span class="k">[formatter.ruff]</span>
+<a id="__codelineno-50-12" name="__codelineno-50-12"></a><span class="n">command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;ruff&quot;</span>
+<a id="__codelineno-50-13" name="__codelineno-50-13"></a><span class="n">includes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;BUILD&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;*.bzl&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-14" name="__codelineno-50-14"></a><span class="n">options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;format&quot;</span><span class="p">]</span>
+<a id="__codelineno-50-15" name="__codelineno-50-15"></a><span class="n">stdin-options</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;format&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;-&quot;</span><span class="p">]</span>
 </code></pre></div></td></tr></table></div>
 <h3 id="includes"><code>includes</code></h3>
 <p>A list of <a href="#glob-patterns-format">glob patterns</a> used to determine whether the formatter should be applied against a given path.</p>
