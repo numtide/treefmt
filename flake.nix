@@ -20,9 +20,13 @@
     };
   };
 
+  # Blueprint adds a top-level `__functor` that calls `self.lib.__functor`.
+  # Treefmt has no lib, so the call always fails. The `iets-classic`
+  # nix-eval-jobs on nixbot calls it and stops with "attribute '__functor'
+  # missing". Remove this workaround when the evaluator is fixed.
   outputs = inputs:
-    inputs.blueprint {
+    builtins.removeAttrs (inputs.blueprint {
       inherit inputs;
       prefix = "nix/";
-    };
+    }) ["__functor"];
 }
