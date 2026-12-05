@@ -578,13 +578,21 @@ files they _both happen to match on_.
 
 ## Glob patterns format
 
-This is a variant of the Unix glob pattern. It supports all the usual
-selectors such as `*` and `?`.
+Glob patterns support wildcards such as `*` and `?` and match the entire path relative to the [tree root](#tree-root).
+`*` can match directory separators, and a literal `/` in a pattern must also appear in the path.
 
 ### Examples
 
 - `*.go` - match all files in the project that end with a ".go" file extension.
 - `vendor/*` - match all files under the vendor folder, recursively.
+- `LICENSE` - match the file named `LICENSE` at the tree root.
+- `*/LICENSE` or `**/LICENSE` - match `src/LICENSE` and `src/lib/LICENSE`. Both patterns require a directory before `LICENSE`.
+
+This setting excludes files named `LICENSE` at every depth, including the tree root.
+
+```toml
+excludes = ["LICENSE", "*/LICENSE"]
+```
 
 ## Supported Formatters
 
