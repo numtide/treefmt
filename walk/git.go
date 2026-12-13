@@ -29,5 +29,6 @@ func NewGitReader(
 		Command:     "git",
 		Options:     []string{"ls-files", "-z", "--cached", "--others", "--exclude-standard", "--full-name", "--"},
 		PathFilters: pathFilters,
+		Deduplicate: true,
 	})
 }

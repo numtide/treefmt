@@ -24,6 +24,7 @@ type PathStreamConfig struct {
 	Command     string
 	Options     []string
 	PathFilters []string
+	Deduplicate bool
 }
 
 type PathStreamReader struct {
@@ -40,6 +41,7 @@ type PathStreamReader struct {
 	waitMu       sync.Mutex
 	waitErr      error
 	waitCanceled bool
+	seen         map[string]struct{}
 }
 
 func (p *PathStreamReader) Read(ctx context.Context, files []*File) (n int, err error) {
@@ -87,6 +89,14 @@ func (p *PathStreamReader) file(record string) (*File, bool, error) {
 	relPath, err := p.relativePath(record)
 	if err != nil {
 		return nil, false, err
+	}
+
+	if p.cfg.Deduplicate {
+		if _, seen := p.seen[relPath]; seen {
+			return nil, false, nil
+		}
+
+		p.seen[relPath] = struct{}{}
 	}
 
 	if !containsAnyPath(p.cfg.PathFilters, relPath) {
@@ -240,6 +250,7 @@ func NewPathStreamReader(
 		cfg:     cfg,
 		log:     log.WithPrefix("walk | " + cfg.Name),
 		stats:   statz,
+		seen:    make(map[string]struct{}),
 		cancel:  cancel,
 		eg:      eg,
 		scanner: scanner,
