@@ -591,6 +591,20 @@ func TestWalk(t *testing.T) {
 	checkValue("auto")
 }
 
+func TestWalkJujutsuTreeRootError(t *testing.T) {
+	as := require.New(t)
+
+	// the temp dir is a git repo, not a jujutsu repo, so `jj workspace root` fails
+	cfg := &config.Config{Walk: "jujutsu"}
+	v, _ := newViper(t)
+
+	t.Setenv("PRJ_ROOT", "")
+
+	readError(t, v, cfg, func(err error) {
+		as.ErrorContains(err, "failed to resolve tree root with jujutsu")
+	})
+}
+
 func TestWalkers(t *testing.T) {
 	t.Run("configured walker", func(t *testing.T) {
 		as := require.New(t)
