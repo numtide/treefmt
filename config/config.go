@@ -375,7 +375,7 @@ func determineTreeRoot(v *viper.Viper, cfg *Config, logger *log.Logger) error {
 
 			// attempt to resolve the tree root with jujutsu
 			cfg.TreeRoot, err = execTreeRootCmd(jujutsu.TreeRootCmd, cfg.WorkingDirectory)
-			if err != nil && cfg.Walk == walk.Git.String() {
+			if err != nil && cfg.Walk == walk.Jujutsu.String() {
 				return fmt.Errorf("failed to resolve tree root with jujutsu: %w", err)
 			}
 
