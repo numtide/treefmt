@@ -90,10 +90,23 @@ func TempExamples(t *testing.T) string {
 func TempExamplesInDir(t *testing.T, dir string) {
 	t.Helper()
 	require.NoError(t, cp.Copy("../test/examples", dir), "failed to copy test data to dir")
+	writeExamplesThatGoGetRejects(t, dir)
 
 	// we have second precision mod time tracking, so we wait a second before returning, so we don't trigger false
 	// positives for things like fail on change
 	time.Sleep(time.Second)
+}
+
+func writeExamplesThatGoGetRejects(t *testing.T, dir string) {
+	t.Helper()
+
+	emojiDir := filepath.Join(dir, "emoji 🕰️")
+	require.NoError(t, os.MkdirAll(emojiDir, 0o755), "failed to create emoji dir")
+	require.NoError(
+		t,
+		os.WriteFile(filepath.Join(emojiDir, "README.md"), []byte("# Hello World\n"), 0o600),
+		"failed to create emoji file",
+	)
 }
 
 func TempFile(t *testing.T, dir string, pattern string, contents *string) *os.File {
