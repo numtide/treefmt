@@ -173,11 +173,16 @@ func NewCompositeFormatter(
 	for name, formatterCfg := range cfg.FormatterConfigs {
 		formatter, err := newFormatter(name, cfg.TreeRoot, env, formatterCfg)
 
-		if errors.Is(err, ErrCommandNotFound) && cfg.AllowMissingFormatter {
+		switch {
+		case errors.Is(err, ErrCommandNotFound) && cfg.AllowMissingFormatter:
 			log.Debugf("formatter command not found: %v", name)
 
 			continue
-		} else if err != nil {
+		case errors.Is(err, ErrNoIncludes):
+			log.Warnf("skipping formatter %v: %v", name, err)
+
+			continue
+		case err != nil:
 			return nil, fmt.Errorf("failed to initialise formatter %v: %w", name, err)
 		}
 

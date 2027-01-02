@@ -591,6 +591,40 @@ func TestConfigFile(t *testing.T) {
 	}
 }
 
+func TestMissingIncludesAndUnknownConfigKeys(t *testing.T) {
+	as := require.New(t)
+
+	tempDir := t.TempDir()
+	test.ChangeWorkDir(t, tempDir)
+
+	as.NoError(os.WriteFile(filepath.Join(tempDir, "test.txt"), []byte("hello\n"), 0o600))
+
+	configPath := filepath.Join(tempDir, "treefmt.toml")
+	as.NoError(os.WriteFile(configPath, []byte(`
+unknown-key = "value"
+
+[formatter.echo]
+command = "echo"
+include = ["*.txt"]
+`), 0o600))
+
+	treefmt(t,
+		withArgs("-v", "--config-file", configPath),
+		withNoError(t),
+		withStderr(func(out []byte) {
+			output := string(out)
+			as.Contains(output, "unknown config key: unknown-key")
+			as.Contains(output, "unknown config key: formatter[echo].include")
+			as.Contains(output, "skipping formatter echo: formatter has no includes")
+			as.Contains(output, "no formatter for path: test.txt")
+			as.NotContains(output, "unknown config key: config-file")
+			as.NotContains(output, "unknown config key: init")
+			as.NotContains(output, "unknown config key: completion")
+			as.NotContains(output, "unknown config key: prj_root")
+		}),
+	)
+}
+
 func TestDotConfigDir(t *testing.T) {
 	t.Run("basic", func(t *testing.T) {
 		as := require.New(t)

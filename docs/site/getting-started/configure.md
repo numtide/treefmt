@@ -29,6 +29,8 @@ When executing `treefmt` within a subdirectory, `treefmt` will search upwards in
 
 You can change this behaviour using the [config-file](#config-file_1) options
 
+Keys in the config file that do not map to an option log a warning.
+
 !!! tip
 
     When starting a new project you can generate an initial config file using `treefmt --init`
@@ -546,6 +548,8 @@ stdin-options = ["format", "-"]
 ### `includes`
 
 A list of [glob patterns](#glob-patterns-format) used to determine whether the formatter should be applied against a given path.
+
+If `includes` is missing or empty, `treefmt` logs a warning and skips the formatter.
 
 ### `excludes`
 

@@ -27,7 +27,9 @@ const (
 var (
 	ErrInvalidName = errors.New("formatter name must only contain alphanumeric characters, `_` or `-`")
 	// ErrCommandNotFound is returned when the Command for a Formatter is not available.
-	ErrCommandNotFound        = errors.New("formatter command not found in PATH")
+	ErrCommandNotFound = errors.New("formatter command not found in PATH")
+	// ErrNoIncludes is returned when a Formatter has no Includes configured.
+	ErrNoIncludes             = errors.New("formatter has no includes")
 	ErrNoPositionalArgSupport = errors.New(
 		"formatter cannot format multiple files at once (it violates rule 1 of the formatter specification)",
 	)
@@ -238,7 +240,7 @@ func newFormatter(
 
 	// check there is at least one include
 	if len(cfg.Includes) == 0 {
-		return nil, fmt.Errorf("formatter '%v' has no includes", f.name)
+		return nil, ErrNoIncludes
 	}
 
 	f.includes, err = compileGlobs(cfg.Includes)
