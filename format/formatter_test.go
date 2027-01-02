@@ -33,6 +33,31 @@ func TestApplyWithDefaultStdin(t *testing.T) {
 	as.NoError(f.Apply(t.Context(), []*walk.File{{RelPath: "test.txt"}}))
 }
 
+func TestMissingIncludes(t *testing.T) {
+	as := require.New(t)
+
+	command := "true"
+
+	_, err := newFormatter(command, t.TempDir(), expand.ListEnviron(os.Environ()...), &config.Formatter{
+		Command: command,
+	})
+	as.ErrorIs(err, ErrNoIncludes)
+
+	cfg := &config.Config{}
+	cfg.OnUnmatched = "warn"
+	cfg.FormatterConfigs = map[string]*config.Formatter{
+		command: {
+			Command: command,
+		},
+	}
+
+	statz := stats.New()
+
+	formatter, err := NewCompositeFormatter(cfg, &statz, BatchSize)
+	as.NoError(err)
+	as.Empty(formatter.formatters)
+}
+
 func TestInvalidFormatterName(t *testing.T) {
 	as := require.New(t)
 

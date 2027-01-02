@@ -7,8 +7,10 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
 	"testing"
 
+	"charm.land/log/v2"
 	"github.com/BurntSushi/toml"
 	"github.com/numtide/treefmt/v2/config"
 	"github.com/spf13/pflag"
@@ -87,6 +89,35 @@ func readValue(t *testing.T, v *viper.Viper, cfg *config.Config, test func(*conf
 	}
 
 	test(decodedCfg)
+}
+
+func TestUnknownConfigKeys(t *testing.T) {
+	as := require.New(t)
+
+	v, _ := newViper(t)
+
+	err := v.ReadConfig(strings.NewReader(`
+unknown-key = "value"
+
+[formatter.echo]
+command = "echo"
+includes = ["*"]
+extra = "value"
+`))
+	as.NoError(err)
+
+	var buf bytes.Buffer
+
+	log.SetOutput(&buf)
+	t.Cleanup(func() {
+		log.SetOutput(os.Stderr)
+	})
+
+	cfg, err := config.FromViper(v)
+	as.NoError(err)
+	as.Len(cfg.FormatterConfigs, 1)
+	as.Contains(buf.String(), "unknown config key: unknown-key")
+	as.Contains(buf.String(), "unknown config key: formatter[echo].extra")
 }
 
 func TestAllowMissingFormatter(t *testing.T) {

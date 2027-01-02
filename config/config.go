@@ -16,6 +16,7 @@ import (
 	"time"
 
 	"charm.land/log/v2"
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/google/shlex"
 	"github.com/numtide/treefmt/v2/git"
 	"github.com/numtide/treefmt/v2/jujutsu"
@@ -23,6 +24,17 @@ import (
 	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
 )
+
+// nonConfigKey reports whether key is a viper key bound to a command flag that
+// is not a field of Config.
+func nonConfigKey(key string) bool {
+	switch key {
+	case "completion", "config-file", "init", "prj_root":
+		return true
+	default:
+		return false
+	}
+}
 
 // Config is used to represent the list of configured Formatters.
 type Config struct {
@@ -211,8 +223,23 @@ func FromViper(v *viper.Viper) (*Config, error) {
 
 	cfg := &Config{}
 
-	if err = v.Unmarshal(cfg); err != nil {
+	var metadata mapstructure.Metadata
+
+	if err = v.Unmarshal(cfg, viper.DecoderConfigOption(func(dc *mapstructure.DecoderConfig) {
+		dc.Metadata = &metadata
+	})); err != nil {
 		return nil, fmt.Errorf("failed to unmarshal config: %w", err)
+	}
+
+	// warn about keys in the config file that do not map to a Config field
+	slices.Sort(metadata.Unused)
+
+	for _, key := range metadata.Unused {
+		if nonConfigKey(key) {
+			continue
+		}
+
+		logger.Warnf("unknown config key: %s", key)
 	}
 
 	// resolve the working directory to an absolute path
